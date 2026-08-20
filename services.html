@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | SK Fahim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { brand: { blue: '#3b82f6', purple: '#8b5cf6', dark: '#0f172a', darker: '#020617', cyan: '#06b6d4' } } } }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; }
+        .gradient-text { background: linear-gradient(to right, #06b6d4, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-bg { background-color: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(8px); transition: all 0.3s ease; }
+        .card-bg:hover { transform: translateY(-5px); }
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-slide-up-fade { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .delay-100 { animation-delay: 0.1s; } .delay-200 { animation-delay: 0.2s; } .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden relative">
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 bg-brand-darker/80 backdrop-blur-md border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-bold tracking-tighter">SK<span class="gradient-text">Fahim</span></a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6 nav-links">
+                        <a href="index.html" class="hover:text-cyan-400 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="about.html" class="hover:text-cyan-400 px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="services.html" class="hover:text-cyan-400 px-3 py-2 text-sm font-medium transition-colors">Services</a>
+                        <a href="skills.html" class="hover:text-cyan-400 px-3 py-2 text-sm font-medium transition-colors">Skills</a>
+                        <a href="projects.html" class="hover:text-cyan-400 px-3 py-2 text-sm font-medium transition-colors">Projects</a>
+                        <a href="experience.html" class="hover:text-cyan-400 px-3 py-2 text-sm font-medium transition-colors">Experience</a>
+                        <a href="contact.html" class="bg-white/10 border border-white/20 text-white hover:bg-white/20 px-5 py-2.5 rounded-full text-sm font-medium backdrop-blur-sm transition-all ml-2">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white hover:bg-white/10 focus:outline-none transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden hidden bg-brand-darker/95 backdrop-blur-lg border-b border-white/10 absolute w-full" id="mobile-menu">
+            <div class="px-2 pt-2 pb-6 space-y-2 sm:px-3 nav-links-mobile">
+                <a href="index.html" class="hover:bg-white/5 block px-3 py-2 rounded-md text-base font-medium transition-colors">Home</a>
+                <a href="about.html" class="hover:bg-white/5 block px-3 py-2 rounded-md text-base font-medium transition-colors">About</a>
+                <a href="services.html" class="hover:bg-white/5 block px-3 py-2 rounded-md text-base font-medium transition-colors">Services</a>
+                <a href="skills.html" class="hover:bg-white/5 block px-3 py-2 rounded-md text-base font-medium transition-colors">Skills</a>
+                <a href="projects.html" class="hover:bg-white/5 block px-3 py-2 rounded-md text-base font-medium transition-colors">Projects</a>
+                <a href="experience.html" class="hover:bg-white/5 block px-3 py-2 rounded-md text-base font-medium transition-colors">Experience</a>
+                <a href="contact.html" class="bg-gradient-to-r from-cyan-500 to-brand-blue block px-3 py-2 rounded-md text-base font-medium mt-4 text-center">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ambient Background Light Effects -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none -z-10 fixed">
+        <div class="absolute top-[20%] left-[-10%] w-[50%] h-[50%] bg-brand-blue/10 blur-[120px] rounded-full animate-float mix-blend-screen"></div>
+        <div class="absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-cyan-500/10 blur-[120px] rounded-full animate-float delay-500 mix-blend-screen"></div>
+    </div>
+
+    <main class="pt-32 pb-20 md:pt-40 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen relative z-10">
+        <div class="text-center mb-16 animate-slide-up-fade">
+            <p class="text-cyan-400 font-semibold tracking-widest uppercase mb-2 text-sm">What I Offer</p>
+            <h1 class="text-4xl md:text-5xl font-bold">My <span class="gradient-text">Services</span></h1>
+            <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Comprehensive digital solutions designed to elevate your brand's online presence, engage audiences, and drive real business growth.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Service 1 -->
+            <div class="card-bg p-8 rounded-3xl animate-slide-up-fade hover:border-cyan-400/30 group">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-2xl text-cyan-400 mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">SEO & Optimization</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    Improve your website ranking, drive organic traffic, and optimize your overall search engine presence using futuristic SEO strategies.
+                </p>
+            </div>
+            <!-- Service 2 -->
+            <div class="card-bg p-8 rounded-3xl animate-slide-up-fade delay-100 hover:border-brand-purple/30 group">
+                <div class="w-14 h-14 rounded-2xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-2xl text-brand-purple mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Social Media Marketing</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    Strategic campaigns to build brand awareness, engage audiences, and drive conversions across all major platforms.
+                </p>
+            </div>
+            <!-- Service 3 -->
+            <div class="card-bg p-8 rounded-3xl animate-slide-up-fade delay-200 hover:border-brand-blue/30 group">
+                <div class="w-14 h-14 rounded-2xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center text-2xl text-brand-blue mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Instagram Growth</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    Organic marketing strategies tailored specifically to grow your Instagram following, community, and active engagement.
+                </p>
+            </div>
+            <!-- Service 4 -->
+            <div class="card-bg p-8 rounded-3xl animate-slide-up-fade hover:border-emerald-400/30 group">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center text-2xl text-emerald-400 mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Digital Strategy</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    Comprehensive digital marketing strategies aligned with your business goals to maximize ROI and dominate the market.
+                </p>
+            </div>
+            <!-- Service 5 -->
+            <div class="card-bg p-8 rounded-3xl animate-slide-up-fade delay-100 hover:border-cyan-400/30 group">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-2xl text-cyan-400 mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Graphic Design</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    Creative content, high-quality visual assets, and futuristic designs that make your marketing campaigns truly stand out.
+                </p>
+            </div>
+            <!-- Service 6 -->
+            <div class="card-bg p-8 rounded-3xl animate-slide-up-fade delay-200 hover:border-brand-purple/30 group">
+                <div class="w-14 h-14 rounded-2xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-2xl text-brand-purple mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
+                    <i class="fas fa-keyboard"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Content & Keyword Research</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    In-depth research to identify winning keywords and craft content strategies that perfectly resonate with your audience.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darker border-t border-white/5 pt-12 pb-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-500 text-sm text-center md:text-left mb-4 md:mb-0">
+                    &copy; <script>document.write(new Date().getFullYear())</script> SK Fahim. All rights reserved.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-slate-500 hover:text-cyan-400 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-cyan-400 transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('text-cyan-400');
+                link.classList.remove('text-slate-400', 'text-slate-300');
+            } else { link.classList.add('text-slate-400'); }
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'shadow-brand-blue/5', 'bg-brand-darker/95', 'border-white/10');
+                nav.classList.remove('bg-brand-darker/80', 'border-white/5');
+            } else {
+                nav.classList.remove('shadow-lg', 'shadow-brand-blue/5', 'bg-brand-darker/95', 'border-white/10');
+                nav.classList.add('bg-brand-darker/80', 'border-white/5');
+            }
+        });
+    </script>
+</body>
+</html>
